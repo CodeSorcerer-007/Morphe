@@ -21,9 +21,9 @@ All results below were recorded on the test machine after the final source code 
 | :--- | :--- | :--- | :--- |
 | TypeScript static checks | `npm run typecheck` | **Passed** (`exit 0`) | Main (`tsconfig.main.json`) + Renderer (`tsconfig.renderer.json`) |
 | Production build | `npm run build` | **Passed** (`exit 0`) | Main `tsc` + Vite v8.4.2 bundle (`2236` modules transformed) |
-| Unit & Integration suites | `npx vitest run --reporter=verbose` | **Passed** (`4 files / 25 tests`) | Duration `8.10s` (fork pool) |
-| Electron E2E suite | `npm run test:e2e` | **Passed** (`1 / 1`) | Duration `7.5s` (`app.e2e.spec.ts`) |
-| Packaged `Morphe.exe` smoke | `node .../smoke-packaged.mjs` | **Passed** (`exit 0`) | Duration `17s` against `release/win-unpacked/Morphe.exe` |
+| Unit & Integration suites | `npx vitest run` | **Passed** (`4 files / 25 tests`) | Duration `9.72s` (fork pool) |
+| Electron E2E suite | `npm run test:e2e` | **Passed** (`1 / 1`) | Duration `33.9s` (`app.e2e.spec.ts`) |
+| Packaged `Morphe.exe` smoke | `node .../smoke-packaged.mjs` | **Passed** (`exit 0`) | Duration `21s` against `release/win-unpacked/Morphe.exe` |
 | Windows x64 installer & portable | `npm run dist:win` | **Passed** (`exit 0`) | Built NSIS setup installer & Portable exe (`electron-builder 26.18.0`) |
 
 ---
@@ -78,9 +78,9 @@ All results below were recorded on the test machine after the final source code 
 
 | Artifact | Size (Bytes) | Signing Status | Notes |
 | :--- | :---: | :--- | :--- |
-| `Morphe-Setup-1.0.0-x64.exe` | `225,326,297` | **Unsigned** | NSIS setup installer (per-user/elevate optional, install dir, desktop shortcut, uninstaller) |
-| `Morphe-1.0.0-x64-Portable.exe` | `200,107,198` | **Unsigned** | Standalone portable Windows x64 build (`morphe-data` adjacent when `PORTABLE_EXECUTABLE_DIR` is set) |
-| `Morphe-Setup-1.0.0-x64.exe.blockmap` | `236,779` | — | NSIS blockmap metadata |
+| `Morphe-Setup-1.0.0-x64.exe` | `225,327,003` | **Unsigned** | NSIS setup installer (per-user/elevate optional, install dir, desktop shortcut, uninstaller) |
+| `Morphe-1.0.0-x64-Portable.exe` | `200,123,671` | **Unsigned** | Standalone portable Windows x64 build (`morphe-data` adjacent when `PORTABLE_EXECUTABLE_DIR` is set) |
+| `Morphe-Setup-1.0.0-x64.exe.blockmap` | `236,925` | — | NSIS blockmap metadata |
 
 ## Verification Scope Notes
 
