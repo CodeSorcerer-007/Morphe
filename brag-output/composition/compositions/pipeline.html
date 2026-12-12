@@ -1,0 +1,193 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f8fafc);
+    }
+    .pipe-wrap {
+      position: absolute;
+      inset: 56px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .pipe-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: #161920;
+      border: 2px solid #2a303d;
+    }
+    .pipe-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .pipe-tag {
+      padding: 8px 20px;
+      border-radius: 10px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .pipe-heading {
+      font-size: 38px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+    .pipe-metric {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #6ee7b7;
+      padding: 8px 20px;
+      border-radius: 10px;
+      background: #064e3b;
+      border: 2px solid #10b981;
+    }
+    .pipe-stage {
+      position: relative;
+      flex: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #161920;
+      border: 2px solid #2a303d;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    .pipe-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pipe-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      display: block;
+    }
+    .pipe-video-split {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+      background: #111318;
+    }
+    .pipe-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #161920;
+      border: 2px solid #2a303d;
+      display: flex;
+      flex-direction: column;
+    }
+    .pipe-card-bar {
+      padding: 12px 18px;
+      background: #1c2029;
+      border-bottom: 2px solid #2a303d;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      font-weight: 600;
+      color: #e6eaf0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .pipe-card-bar-accent {
+      color: #93c5fd;
+    }
+    .pipe-card-bar-green {
+      color: #6ee7b7;
+    }
+    .pipe-card-media {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      background: #111318;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="pipeline" data-width="1920" data-height="1080">
+    <div id="pipe-clip" class="clip" data-start="0" data-duration="6.7" data-track-index="0">
+      <div class="pipe-wrap" id="pipe-wrap">
+        <div class="pipe-header" id="pipe-header">
+          <div class="pipe-left">
+            <span class="pipe-tag" id="pipe-tag">IMAGE · VIDEO · QUEUE</span>
+            <h2 class="pipe-heading" id="pipe-heading">Split compare, hardware encode & queue.</h2>
+          </div>
+          <div class="pipe-metric" id="pipe-metric">3.52 MB → 17.7 KB</div>
+        </div>
+
+        <div class="pipe-stage" id="pipe-stage" data-layout-allow-overflow>
+          <div class="pipe-screen" id="pipe-panel-image" data-layout-allow-overflow>
+            <img id="pipe-img-tools" class="pipe-img" src="assets/screens/02-image-tools.png" alt="Morphe Image Tools Split Preview" />
+          </div>
+
+          <div class="pipe-video-split" id="pipe-panel-dual" data-layout-allow-overflow>
+            <div class="pipe-card" id="pipe-card-video">
+              <div class="pipe-card-bar">
+                <span>Video Tools</span>
+                <span class="pipe-card-bar-accent">H.264 · NVENC / AMF</span>
+              </div>
+              <img class="pipe-card-media" src="assets/screens/03-video-tools.png" alt="Morphe Video Tools" />
+            </div>
+
+            <div class="pipe-card" id="pipe-card-queue">
+              <div class="pipe-card-bar">
+                <span>Job Queue</span>
+                <span class="pipe-card-bar-green">Completed · -3.50 MB</span>
+              </div>
+              <img class="pipe-card-media" src="assets/screens/04-job-queue.png" alt="Morphe Job Queue Completed" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#pipe-wrap", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.0);
+    // Keep image tools panel visible until 2.9s (global 8.0 -> 10.9s; beat-locked highlight at 0.74s = 8.74s global)
+    tl.fromTo("#pipe-panel-image", { opacity: 1 }, { opacity: 1, duration: 0.1 }, 0.0);
+    tl.fromTo("#pipe-img-tools", { scale: 1 }, { scale: 1.06, duration: 2.6, ease: "power2.inOut" }, 0.25);
+
+    // Subtle emphasis on split metric at 8.74s strong cue (0.74s local)
+    // beat-locked: 8.74s
+    tl.fromTo("#pipe-metric", { opacity: 0.35, scale: 0.92 }, { opacity: 1, scale: 1.03, duration: 0.32, ease: "power3.out" }, 0.74);
+    tl.to("#pipe-metric", { scale: 1, duration: 0.25, ease: "power2.out" }, 1.15);
+
+    // Cross-slide to Video Tools + Job Queue payoff at 10.93s global (2.93s local)
+    // beat-locked: 10.93s
+    tl.fromTo("#pipe-panel-dual", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 2.93);
+    tl.to("#pipe-panel-image", { opacity: 0, duration: 0.35, ease: "power2.in" }, 2.93);
+
+    // beat-locked: 11.46s (3.46s local) queue receipt emphasis
+    tl.fromTo("#pipe-card-video", { opacity: 0.8, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.05);
+    tl.fromTo("#pipe-card-queue", { opacity: 0.4, y: 20, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 3.46);
+
+    // Hold cleanly while both cards stay settled until exit transition near 6.35s
+    tl.fromTo("#pipe-wrap", { opacity: 1, y: 0 }, { opacity: 0, y: -24, duration: 0.32, ease: "power3.in", immediateRender: false }, 6.35);
+
+    window.__timelines["pipeline"] = tl;
+  </script>
+</template>

@@ -1,0 +1,131 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f8fafc);
+    }
+    .ws-layout {
+      position: absolute;
+      inset: 58px 98px;
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .ws-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .ws-eyebrow {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .ws-title {
+      font-size: 56px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+    }
+    .ws-body {
+      font-size: 31px;
+      line-height: 1.38;
+      color: #cbd5e1;
+      font-weight: 400;
+    }
+    .ws-card {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: #161920;
+      border: 2px solid #2a303d;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      line-height: 1.35;
+      color: #6ee7b7;
+    }
+    .ws-window {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #161920;
+      border: 2px solid #2a303d;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    .ws-screen-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .ws-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .ws-cursor {
+      position: absolute;
+      left: 72px;
+      top: 104px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #3b82f6;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.7);
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="workspace" data-width="1920" data-height="1080">
+    <div id="ws-clip" class="clip" data-start="0" data-duration="4.7" data-track-index="0">
+      <div class="ws-layout" id="ws-stage">
+        <div class="ws-copy" id="ws-copy">
+          <span class="ws-eyebrow" id="ws-eyebrow">01 · WORKSPACE</span>
+          <h2 class="ws-title" id="ws-title">Verifies your local engines on launch.</h2>
+          <p class="ws-body" id="ws-body">
+            All processing runs locally on your PC. Source files stay untouched.
+          </p>
+          <div class="ws-card" id="ws-card">
+            NVIDIA GTX 1650 · DirectML Ready
+          </div>
+        </div>
+
+        <div class="ws-window" id="ws-window" data-layout-allow-overflow>
+          <div class="ws-screen-wrap">
+            <img id="ws-img" class="ws-img" src="assets/screens/01-home.png" alt="Morphe Home Workspace" />
+            <div id="ws-cursor" class="ws-cursor" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ws-stage", { opacity: 0, x: 48 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 0.0);
+    tl.fromTo("#ws-copy", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.14);
+    // beat-locked card pop (~0.89s aligns to 4.39s global beat)
+    tl.fromTo("#ws-card", { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power3.out" }, 0.85);
+    // Continuous subtle framing zoom on the real Home screen
+    tl.fromTo("#ws-img", { scale: 1, x: 0, y: 0 }, { scale: 1.045, x: -12, y: -6, duration: 3.6, ease: "power1.inOut" }, 0.4);
+    // Simulated cursor glides to "Image Tools" sidebar nav button right before Scene 3
+    tl.fromTo("#ws-cursor", { opacity: 0, x: 320, y: 120, scale: 1 }, { opacity: 1, x: 320, y: 120, scale: 1, duration: 0.25 }, 2.6);
+    tl.to("#ws-cursor", { x: 0, y: 0, duration: 0.85, ease: "power3.inOut" }, 2.95);
+    tl.to("#ws-cursor", { scale: 0.72, duration: 0.12, ease: "power2.in" }, 4.05);
+    tl.to("#ws-cursor", { scale: 1, duration: 0.14, ease: "power2.out" }, 4.17);
+    tl.fromTo("#ws-stage", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.98, duration: 0.32, ease: "power3.in", immediateRender: false }, 4.34);
+
+    window.__timelines["workspace"] = tl;
+  </script>
+</template>

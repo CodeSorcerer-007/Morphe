@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+dist-main/
+dist-renderer/
+release/
+
+# Downloaded or copied large binaries (>100 MB FFmpeg/FFprobe executables)
+# Generated locally by scripts/prepare-resources.mjs during packaging
+resources/bin/*.exe
+
+# Tests, runtime caches & logs
+test-results/
+playwright-report/
+.cache/
+*.log
+*.tmp
+
+# HyperFrames ephemeral render/check caches & scratch dirs
+brag-output/composition/.hyperframes/
+brag-output/composition/renders/
+brag-output/composition/node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*

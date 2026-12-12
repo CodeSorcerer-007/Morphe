@@ -1,0 +1,2 @@
+Introducing Morphe: a local-first Windows x64 media toolkit for images, video, GIFs, and batch workflows.
+Built with libvips 8.18.8, FFmpeg 9.0.2 (NVENC/AMF), and DirectML ONNX Runtime — zero cloud uploads, source files untouched by default.

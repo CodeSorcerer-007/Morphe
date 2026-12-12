@@ -1,0 +1,65 @@
+appId: app.morphe.toolkit
+productName: Morphe
+copyright: Copyright © 2026 Morphe Contributors (GPL-3.0-or-later)
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist-main/**/*
+  - dist-renderer/**/*
+  - package.json
+  - "!src/**"
+  - "!tests/**"
+  - "!docs/**"
+  - "!scripts/**"
+  - "!**/*.map"
+  - "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}"
+  - "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}"
+  - "!node_modules/**/*.d.ts"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/darwin/**"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/linux/**"
+asar: true
+asarUnpack:
+  - "node_modules/sharp/**"
+  - "node_modules/@img/**"
+  - "node_modules/onnxruntime-node/**"
+  - "node_modules/tesseract.js/**"
+  - "node_modules/tesseract.js-core/**"
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - ffmpeg.exe
+      - ffprobe.exe
+  - from: resources/licenses
+    to: licenses
+    filter:
+      - "**/*"
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: docs/THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  signAndEditExecutable: true
+  artifactName: "${productName}-${version}-${arch}-${target}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Morphe
+  uninstallDisplayName: Morphe Media Toolkit
+  include: build/installer.nsh
+  artifactName: "${productName}-Setup-${version}-${arch}.${ext}"
+portable:
+  artifactName: "${productName}-${version}-${arch}-Portable.${ext}"

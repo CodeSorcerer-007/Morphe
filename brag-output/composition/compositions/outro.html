@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f8fafc);
+    }
+    .out-stage {
+      position: absolute;
+      inset: 68px 116px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .out-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      width: 100%;
+      max-width: 1460px;
+    }
+    .out-card {
+      padding: 24px 30px;
+      border-radius: 16px;
+      background: #161920;
+      border: 2px solid #2a303d;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .out-card-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .out-card-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      color: #cbd5e1;
+    }
+    .out-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .out-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .out-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      display: block;
+    }
+    .out-title {
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+    }
+    .out-tagline {
+      font-size: 34px;
+      font-weight: 500;
+      color: #93c5fd;
+    }
+    .out-meta {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      font-weight: 600;
+    }
+  </style>
+
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="out-clip" class="clip" data-start="0" data-duration="3.5" data-track-index="0">
+      <div class="out-stage" id="out-stage">
+        <div class="out-grid">
+          <div class="out-card" id="out-card-1">
+            <div class="out-card-title">Image Engine</div>
+            <div class="out-card-sub">WebP · AVIF · JPEG · ICO · OCR</div>
+          </div>
+          <div class="out-card" id="out-card-2">
+            <div class="out-card-title">Video Toolkit</div>
+            <div class="out-card-sub">MP4 · MKV · WebM · NVENC / AMF</div>
+          </div>
+          <div class="out-card" id="out-card-3">
+            <div class="out-card-title">GIF & Batch Studio</div>
+            <div class="out-card-sub">2-Pass Palette · Workflows · DHash</div>
+          </div>
+          <div class="out-card" id="out-card-4">
+            <div class="out-card-title">Opt-In Local AI</div>
+            <div class="out-card-sub">ONNX DirectML · ESPCN · U-Net-p</div>
+          </div>
+        </div>
+
+        <div class="out-lockup" id="out-lockup">
+          <div class="out-brand-row">
+            <img class="out-logo" src="assets/icon.png" alt="Morphe icon" />
+            <div class="out-title">Morphe</div>
+          </div>
+          <div class="out-tagline">Local Windows Media Toolkit</div>
+          <div class="out-meta">Windows x64 Setup & Portable · Zero Cloud Uploads</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Beat-grid card arrival near 14.73s & 15.29s global (0.23s and 0.79s local)
+    // beat-grid: card 1+2 at 0.23s (14.73s), card 3+4 at 0.79s (15.29s)
+    tl.fromTo("#out-card-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.15);
+    tl.fromTo("#out-card-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.28);
+    tl.fromTo("#out-card-3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.65);
+    tl.fromTo("#out-card-4", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.79);
+
+    // Final lockup lands by 1.25s and holds dead still for >2.2s until 3.5s
+    tl.fromTo("#out-lockup", { opacity: 0, filter: "blur(6px)", scale: 0.96 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.45, ease: "power4.out" }, 1.05);
+
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
